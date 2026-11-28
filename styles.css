@@ -208,3 +208,9 @@ footer { text-align: center; padding: 2rem 1rem; color: var(--muted); font-size:
 .feature-img img { width: 100%; height: auto; display: block; }
 .feature-body { flex: 1 1 55%; display: flex; flex-direction: column; gap: .8rem; }
 @media (max-width: 860px) { .feature.wide { flex-direction: column; align-items: stretch; } }
+
+/* Descargas */
+.downloads { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
+.downloads .btn.small { margin-top: 0; }
+.file-meta { font-family: ui-monospace, monospace; font-size: .8rem; color: var(--muted); }
+.item .links { margin-top: .5rem; font-size: .85rem; font-weight: 600; }
