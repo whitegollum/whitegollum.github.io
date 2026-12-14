@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Emisoras DIY: de Arduino a OpenTX Mega · Javier Espasa Arbeteta</title>
+  <meta name="description" content="Emisoras de radiocontrol construidas desde cero: una TX de 9 canales con Arduino, el proyecto OpenTX Mega, un módulo Multiprotocol 4 en 1 y un mando USB para simuladores.">
+  <link rel="stylesheet" href="../../styles.css">
+</head>
+<body>
+  <header class="nav">
+    <a href="../../index.html" class="logo">JE<span>.</span></a>
+    <nav>
+      <a href="../../index.html#cv">CV</a>
+      <a href="../../proyectos.html" class="active">Proyectos</a>
+      <a href="../../index.html#contacto">Contacto</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="page-head hero-proj">
+      <a href="../../proyectos.html#personales" class="back">← Volver a proyectos</a>
+      <span class="eyebrow" style="display:block;margin-top:1.5rem">Drones y radiocontrol · 2016 — 2022</span>
+      <h1>Emisoras DIY: de Arduino a OpenTX Mega</h1>
+      <p class="tagline">Construir una emisora de radiocontrol en lugar de comprarla: elegir módulo de radio, decidir el software, cablear la pantalla y programar los protocolos.</p>
+      <ul class="tags" style="margin-top:1.4rem">
+        <li>Arduino</li><li>OpenTX</li><li>ATmega2560</li><li>PPM</li><li>Multiprotocol</li><li>ESP32</li>
+      </ul>
+      <div class="meta-row">
+        <span><b>Periodo</b> mayo 2016 – enero 2022</span>
+        <span><b>Hardware</b> Arduino y ATmega2560</span>
+        <span><b>Telemetría</b> FrSky</span>
+      </div>
+    </section>
+
+    <section style="padding-top:1rem">
+      <ul class="big-stats">
+        <li><strong>9</strong><span>canales analógicos, objetivo de la primera emisora</span></li>
+        <li><strong>3</strong><span>alternativas de radio evaluadas: Spektrum, FlySky y OPLink</span></li>
+        <li><strong>4</strong><span>chips RF en el módulo Multiprotocol: A7105, CYRF6936, CC2500 y NRF24L01</span></li>
+        <li><strong>7</strong><span>canales exigidos como requisito de OpenTX Mega</span></li>
+      </ul>
+    </section>
+
+    <section>
+      <h2><span class="num">01</span> De qué va</h2>
+      <div class="prose">
+        <p>En 2016 quería una emisora que no existía en el mercado: <strong>al menos 9 canales analógicos, con receptor de vídeo y grabador integrados, lo más compacta posible</strong> y con head tracking para FPV. Decidí diseñarla sobre Arduino y empezar por localizar proyectos ya hechos para cada reto: generadores de PPM, emisión compatible con DSM, recepción de telemetría FrSky y un OSD para configurarla.</p>
+        <p>Al año siguiente planteé la variante con OpenTX sobre un ATmega2560 y la documenté por capítulos, escribiendo los requisitos antes de comprar nada para evitar que crecieran a mitad del proyecto.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2><span class="num">02</span> Cronología</h2>
+      <ul class="timeline prose">
+        <li>
+          <span class="date">Mayo 2016 · TX RC «Upgraded»</span>
+          <p>Primer diseño: una emisora de al menos 9 canales con Arduino y módulo de radio independiente de la lógica que genera el flujo PPM. Analicé tres opciones de radio, que explico abajo, y dos estrategias de lógica: OpenTX o un código propio.</p>
+        </li>
+        <li>
+          <span class="date">Noviembre 2016 · Mando USB para simulador</span>
+          <p>Un Arduino que convierte la señal PPM de una emisora en un joystick USB, para volar en simuladores. Probé varias librerías (V-USB y LUFA con un Pro Micro).</p>
+        </li>
+        <li>
+          <span class="date">Febrero 2017 · OpenTX Mega</span>
+          <p>Proyecto por capítulos: requisitos, módulo de radio, lógica, implementación con lista de materiales y diseño de la caja. Requisitos fijados de antemano: al menos cinco modelos guardados, trims, protocolos FrSky y DSM2, siete canales (cuatro estándar, un selector, un interruptor de tres posiciones y uno de armado), tamaño moderado, telemetría y avisos de audio como el de batería baja.</p>
+        </li>
+        <li>
+          <span class="date">Octubre 2018 · Multiprotocol 4 en 1</span>
+          <p>Módulo de transmisión con ATmega328P programado con USBasp y <code>avrdude</code>: configuración de fuses, firmware precompilado y protocolos seleccionados según el chip de radio instalado.</p>
+        </li>
+        <li>
+          <span class="date">Enero 2019 · Head tracker</span>
+          <p>Seguimiento de cabeza para mover la cámara FPV, con el proyecto EDTracker como referencia.</p>
+        </li>
+        <li>
+          <span class="date">Febrero 2021 · OpenTX en ESP32</span>
+          <p>Exploré el port de OpenTX al ESP32 que existe en la comunidad, con una placa con wifi y pantalla.</p>
+        </li>
+        <li>
+          <span class="date">Enero 2022 · «El retorno»</span>
+          <p>Vuelvo sobre OpenTX Mega con la mirada puesta en los módulos multiprotocolo de las Taranis, que ya se compran hechos.</p>
+        </li>
+      </ul>
+    </section>
+
+    <section>
+      <h2><span class="num">03</span> Decisiones de diseño</h2>
+      <div class="principles">
+        <article class="item"><h4>Radio: módulo de una Spektrum</h4><p>Usar el puerto trainer de una vieja Spektrum como transmisor de PPM. El trainer es entrada o salida, nunca las dos; el PPM va invertido y no del todo estándar. <strong>Descartada por complejidad.</strong></p></article>
+        <article class="item"><h4>Radio: módulo FlySky</h4><p>Un TX y un RX FlySky con entrada PPM. Permite cambiar de módulo, pero solo ofrece 6 canales y obliga a comprar receptores nuevos, porque no tenía ninguno compatible con FrSky.</p></article>
+        <article class="item"><h4>Radio: OPLink</h4><p>El módem de OpenPilot de 100 mW, que codifica un flujo PPM por el aire y da telemetría. Ojo: trabaja a 433 MHz, así que choca con cualquier enlace UHF en esa banda.</p></article>
+        <article class="item"><h4>Lógica: OpenTX con Mega2560</h4><p>Muy conocida, con mucha funcionalidad hecha y telemetría, pero exige una placa de control mucho más potente que un Arduino normal.</p></article>
+        <article class="item"><h4>Lógica: Arduino propio</h4><p>Un codificador analógico a PPM, con ideas como conectar tres interruptores a un único pin analógico.</p></article>
+        <article class="item"><h4>Pantalla y placa</h4><p>LCD gráfico de 128×64 con problemas de cableado y las notas necesarias para flashear clones chinos del Mega2560.</p></article>
+      </div>
+    </section>
+
+    <section>
+      <h2><span class="num">04</span> Lo que me llevo</h2>
+      <div class="prose">
+        <p>Fijar los requisitos por escrito antes de comprar evita el clásico «y si además…». También aprendí a <strong>separar radio y lógica</strong>: con un módulo que solo recibe PPM puedo cambiar de protocolo sin tocar el software, que es la idea detrás de los módulos multiprotocolo. Y a reconocer cuándo un camino, como la Spektrum, cuesta más de lo que vale.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2><span class="num">05</span> Más proyectos de drones y radiocontrol</h2>
+      <div class="principles">
+        <article class="item"><h4>Micro-alas: de la v2 a la v5</h4><p>Alas volantes con electrónica de micro-drone.</p>
+          <div class="links"><a href="../micro_alas/index.html">Ver ficha →</a></div></article>
+        <article class="item"><h4>Del 95 mm al 5": la flota de quads</h4><p>Ocho quads y el método de ajuste con Blackbox.</p>
+          <div class="links"><a href="../flota_quads/index.html">Ver ficha →</a></div></article>
+        <article class="item"><h4>Tricópteros</h4><p>OpenPilot Revolution, Betaflight y mucho ajuste de PID.</p>
+          <div class="links"><a href="../tricopteros/index.html">Ver ficha →</a></div></article>
+        <article class="item"><h4>Dancing Wing y tail-sitter</h4><p>De la flying wing de 2020 al tail-sitter de 2026.</p>
+          <div class="links"><a href="../dancing_wing/index.html">Ver ficha →</a></div></article>
+        <article class="item"><h4>Aviones impresos en 3D</h4><p>Canopy en LW-PLA, firmware INAV propio y aviones imprimibles.</p>
+          <div class="links"><a href="../aviones_3d/index.html">Ver ficha →</a></div></article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>© <span id="year"></span> Javier Espasa Arbeteta · Hecho con HTML y CSS, alojado en GitHub Pages</p>
+  </footer>
+
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>

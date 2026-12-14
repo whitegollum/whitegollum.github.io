@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dancing Wings Lightning · Javier Espasa Arbeteta</title>
+  <meta name="description" content="Dancing Wings Lightning: ala volante bimotor con empuje diferencial y despegue vertical tipo tail-sitter, con INAV y canopy y soportes de motor diseñados e impresos en 3D.">
+  <link rel="stylesheet" href="../../styles.css">
+</head>
+<body>
+  <header class="nav">
+    <a href="../../index.html" class="logo">JE<span>.</span></a>
+    <nav>
+      <a href="../../index.html#cv">CV</a>
+      <a href="../../proyectos.html" class="active">Proyectos</a>
+      <a href="../../index.html#contacto">Contacto</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="page-head hero-proj">
+      <a href="../../proyectos.html#personales" class="back">← Volver a proyectos</a>
+      <span class="eyebrow" style="display:block;margin-top:1.5rem">Drones y radiocontrol · Modelo RC</span>
+      <h1>Dancing Wings Lightning</h1>
+      <p class="tagline">Un ala volante bimotor que despega y aterriza en vertical, apoyada en la cola, y vuela como un avión convencional.</p>
+      <ul class="tags" style="margin-top:1.4rem">
+        <li>INAV</li><li>VTOL</li><li>Tail-sitter</li><li>Empuje diferencial</li><li>Diseño 3D</li><li>Impresión 3D</li>
+      </ul>
+      <div class="meta-row">
+        <span><b>Configuración</b> ala volante bimotor</span>
+        <span><b>Despegue</b> vertical, tail-sitter</span>
+        <span><b>Firmware</b> INAV</span>
+      </div>
+    </section>
+
+    <section style="padding-top:1rem">
+      <figure class="fig">
+        <img src="../../img/dw-lightning.png" alt="Modelo 3D del Dancing Wings Lightning: ala volante con canopy central, vista isométrica" loading="lazy">
+        <figcaption>Modelo 3D del Lightning: ala volante con el canopy central, donde va la electrónica.</figcaption>
+      </figure>
+    </section>
+
+    <section>
+      <ul class="big-stats">
+        <li><strong>2</strong><span>motores, con empuje diferencial</span></li>
+        <li><strong>VTOL</strong><span>despegue vertical tipo tail-sitter</span></li>
+        <li><strong>INAV</strong><span>firmware de la controladora</span></li>
+      </ul>
+    </section>
+
+    <section>
+      <h2><span class="num">01</span> De qué va</h2>
+      <div class="split">
+        <div class="prose">
+          <p>El Lightning, de <strong>Dancing Wings</strong>, es un ala volante <strong>bimotor</strong>. En vuelo horizontal funciona como un ala volante normal; lo que lo hace especial es que es un <strong>tail-sitter</strong>: despega y aterriza en vertical, apoyado sobre la cola, y una vez en el aire inclina el morro hacia delante para pasar a vuelo de avión.</p>
+          <p>Es una configuración que combina las ventajas de un multirrotor (no necesita pista) con la eficiencia de un ala fija. A cambio, exige un ajuste fino del control en las dos fases, y la transición entre ambas es el momento delicado.</p>
+          <p>Parto del ala de EPP original, a la que he sustituido el centro por un canopy y unos soportes de motor de diseño propio.</p>
+        </div>
+        <figure class="fig">
+          <img src="../../img/dw-lightning-foto.jpg" alt="Ala de EPP Lighting de Dancing Wings sobre el suelo, con el canopy abierto y un soporte de motor impreso en azul" loading="lazy">
+          <figcaption>El ala de EPP con uno de los soportes de motor impresos (en azul).</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section>
+      <h2><span class="num">02</span> Cómo vuela</h2>
+      <ol class="steps">
+        <li><strong>Despegue vertical.</strong> El avión descansa sobre la cola con los motores hacia arriba y sube como un multirrotor.</li>
+        <li><strong>Hover.</strong> Con el morro apuntando al cielo, los dos motores dan el empuje y el control de alabeo, y los elevones el cabeceo y la guiñada.</li>
+        <li><strong>Transición.</strong> Se inclina el avión hacia delante hasta que el ala empieza a sustentar.</li>
+        <li><strong>Vuelo horizontal.</strong> Control de ala volante convencional, con la mayor autonomía y velocidad del ala fija.</li>
+      </ol>
+      <div class="prose" style="margin-top:1.2rem">
+        <p>Como no hay timón de dirección ni superficies de cola, el control de giro lo hace el <strong>empuje diferencial</strong>: los dos motores se aceleran de forma distinta para girar el avión, tanto en vertical como en horizontal. Los elevones, en las alas, se encargan del cabeceo.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2><span class="num">03</span> Electrónica y firmware</h2>
+      <div class="prose">
+        <p>La controladora de vuelo lleva <strong>INAV</strong>. Desde la versión 7.1 incluye soporte VTOL con <em>Mixer Profiles</em>: un perfil de mezcla y PID para vuelo horizontal y otro para vuelo vertical, más un modo de <strong>transición</strong> que cambia entre ambos.</p>
+        <p>El esquema general, que sigo a partir de la <a href="https://newtonairlines.blogspot.com/2024/06/inav-vtol-tailsitter.html" target="_blank" rel="noopener">guía de Newton Airlines sobre tail-sitters con INAV</a>, es este:</p>
+      </div>
+      <ul class="timeline prose">
+        <li>
+          <span class="date">Perfil 1 · Vuelo horizontal</span>
+          <p>Configuración normal de ala volante en INAV, con los elevones y los dos motores. Es el punto de partida y conviene dejarlo volando bien antes de tocar nada más.</p>
+        </li>
+        <li>
+          <span class="date">Perfil 2 · Vertical (VTOL)</span>
+          <p>Mezclador al estilo multirrotor, pero con solo dos motores: el alabeo sale del empuje diferencial, y el cabeceo y la guiñada de los elevones. Los PID, por tanto, se parecen más a los de un avión que a los de un quad.</p>
+        </li>
+        <li>
+          <span class="date">Interruptor de tres posiciones</span>
+          <p>Una posición para vertical, otra intermedia que activa la transición y otra para vuelo horizontal, con el PID ligado a cada perfil.</p>
+        </li>
+      </ul>
+      <div class="prose">
+        <p>El propio autor de la guía avisa de que el soporte VTOL de INAV todavía está en desarrollo y de que cada modelo necesita su ajuste de PID y «rates». En el tail-sitter, lo más difícil suele ser la estabilidad de cabeceo, y ayuda tener elevones con superficie suficiente.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2><span class="num">04</span> Piezas diseñadas e impresas por mí</h2>
+      <div class="prose">
+        <p>Dos partes del avión son de diseño propio, modeladas en CAD e impresas en 3D:</p>
+      </div>
+      <figure class="fig" style="margin-bottom:1.5rem">
+        <img src="../../img/dw-lightning-canopy.png" alt="Modelo 3D del canopy del Lightning, abierto por la parte inferior, con refuerzos interiores y ranuras" loading="lazy">
+        <figcaption>El canopy en el modelo 3D: carcasa en forma de gota, abierta por abajo, con refuerzos y ranuras interiores.</figcaption>
+      </figure>
+      <div class="principles">
+        <article class="item"><h4>Canopy</h4><p>La cubierta central que protege la electrónica y define el perfil del morro del ala.</p></article>
+        <article class="item"><h4>Soportes de motor</h4><p>Los soportes que sujetan los dos motores a las alas. Al ser un tail-sitter, también tienen que aguantar el apoyo en el suelo y la carga de los despegues y aterrizajes verticales.</p></article>
+      </div>
+      <div class="prose" style="margin-top:1.2rem">
+        <p>Las dos piezas están diseñadas en <strong>SolidCraft</strong>, un CAD paramétrico. El diseño completo está en el fichero <code>DW_Lighting_E11_v5.sc</code>, la quinta versión del modelo.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2><span class="num">05</span> Vídeos</h2>
+      <div class="videos">
+        <figure class="video">
+          <div class="video-frame wide"><iframe src="https://www.youtube-nocookie.com/embed/hth5wwgu69k" title="Dancing Wings Lightning, vídeo" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+          <figcaption><a href="https://youtu.be/hth5wwgu69k" target="_blank" rel="noopener">Ver en YouTube →</a></figcaption>
+        </figure>
+        <figure class="video short">
+          <div class="video-frame tall"><iframe src="https://www.youtube-nocookie.com/embed/oLbA2mHYYQw" title="Dancing Wings Lightning, short" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+          <figcaption><a href="https://youtube.com/shorts/oLbA2mHYYQw" target="_blank" rel="noopener">Ver en YouTube →</a></figcaption>
+        </figure>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>© <span id="year"></span> Javier Espasa Arbeteta · Hecho con HTML y CSS, alojado en GitHub Pages</p>
+  </footer>
+
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>
